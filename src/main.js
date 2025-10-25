@@ -1,5 +1,12 @@
 import { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
+import api from "./axios";
 
-createApp(App).use(router).mount("#app");
+const app = createApp(App);
+
+app.config.globalProperties.$api = api; // تستخدمي this.$api في أي Component
+
+app.use(router);
+
+app.mount("#app");
